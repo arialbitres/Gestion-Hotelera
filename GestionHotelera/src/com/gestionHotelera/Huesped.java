@@ -1,11 +1,20 @@
 package com.gestionHotelera;
 
-public class Huesped {
+public class Huesped extends Persona{
     private int nroReserva;
     private int puntuacion;
     private Habitacion habitacion;
 
+    public Huesped(String nombre, String apellido, String dni, int nroReserva) {
+        super(); 
+        this.setNombre(nombre);
+        this.setApellido(apellido);
+        this.setDNI(dni);
+        this.nroReserva = nroReserva;
+    }
+    
     public Huesped(int nroReserva) {
+        super();
         this.nroReserva = nroReserva;
     }
 
@@ -29,12 +38,12 @@ public class Huesped {
         this.habitacion = habitacion;
     }
     
-    // -> la puntuacion deberia quedar en hotel (luego se hace el porcentaje)
     public void puntuarHabitacion(int puntuacion) {
         if (habitacion != null) {
             habitacion.setCalificacion(puntuacion);
             this.puntuacion = puntuacion;
-            System.out.println("El huesped puntuo su habitacion con " + puntuacion + " estrellas.");
+            System.out.println("El huésped puntuó su habitación con " + puntuacion + " estrellas.");
         }
     }
 }
+

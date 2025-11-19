@@ -18,7 +18,7 @@ public class Reserva {
         this.precioTotal = calcularPrecio();
     }
 
-    // Calcula el precio segun el tipo de habitacion y la cantidad de dias
+    // CAMBIO: ahora usamos el enum para obtener el precio
     public double calcularPrecio() {
         if (habitacion == null || fechaEntrada == null || fechaSalida == null) {
             return 0;
@@ -27,32 +27,23 @@ public class Reserva {
         int dias = (int) (diferenciaMillis / (1000 * 60 * 60 * 24));
         if (dias <= 0) dias = 1;
 
-        double precioBase;
-        switch (habitacion.getNombre().toLowerCase()) {
-            case "suite":
-                precioBase = 150.0;
-                break;
-            case "doble":
-                precioBase = 100.0;
-                break;
-            default:
-                precioBase = 70.0;
-                break;
-        }
+        // CAMBIO: usamos el precio del enum en lugar de switch
+        double precioBase = habitacion.getTipo().getPrecioNoche();
+        
         return dias * precioBase;
     }
 
-    // hu�sped califica su habitaci�n
+    // huésped califica su habitación
     public void calificarHabitacion(int puntuacion) {
         if (habitacion != null) {
             habitacion.setCalificacion(puntuacion);
-            System.out.println("El huesped califico la habitacion con " + puntuacion + " puntos.");
+            System.out.println("El huésped calificó la habitación con " + puntuacion + " puntos.");
         }
     }
 
     // Simula el pago
     public void pagarReserva() {
-        System.out.println("Reserva Nro " + nroReserva + " pagada. Total: $" + precioTotal);
+        System.out.println("Reserva N°" + nroReserva + " pagada. Total: $" + precioTotal);
     }
 
     // Getters y Setters
@@ -102,7 +93,7 @@ public class Reserva {
 
     @Override
     public String toString() {
-        return "Reserva Nro " + nroReserva + " - Habitacion: " + habitacion.getNombre() +
+        return "Reserva N°" + nroReserva + " - Habitación: " + habitacion.getTipo() +
                 " - Precio total: $" + precioTotal;
     }
 }

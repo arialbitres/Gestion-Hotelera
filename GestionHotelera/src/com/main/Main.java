@@ -1,7 +1,7 @@
 package com.main;
 
 import com.gestionHotelera.*;
-import com.file_read.AnalisisReservasPorMes;
+import com.file_read.Reporte;
 import com.file_read.AnalisisReservasPorTipoHabitacion;
 import java.util.Date;
 
@@ -28,10 +28,10 @@ public class Main {
         //ejecutarAnalisisPorMes();
         
         // FUNCIONALIDAD 3: Análisis de Tipos de HABITACIÓN más contratados (ejercicio actual)
-        ejecutarAnalisisPorTipoHabitacion();
+        //ejecutarAnalisisPorTipoHabitacion();
         
         // FUNCIONALIDAD 4: Ejecutar TODO en secuencia
-        // ejecutarTodo();
+         ejecutarTodo();
     }
     
     
@@ -49,11 +49,18 @@ public class Main {
     private static void ejecutarSistemaHotelero() {
         imprimirEncabezado("SISTEMA DE GESTION HOTELERA");
         
+        String nombreHotel = "Sheraton Buenos Aires";
+        
         // Inicialización del sistema
         FachadaHotel fachada = new FachadaHotel(); // Patrón Facade
-        Hotel hotel = Hotel.getInstancia(); // Patrón Singleton
+        Hotel hotel = Hotel.getInstancia(nombreHotel); // Patrón Singleton
+        
+        System.out.println("=== INFORMACION DE LA CADENA ===");
+        System.out.println("Cantidad de hoteles en la cadena: " + Hotel.getCantidadHotelesCadena());
+        System.out.println("Hotel actual: " + hotel.getNombre());
+        System.out.println();
 
-        // Creación de empleados usando Builder Pattern
+        // Creación de empleados usando Builder 
         Empleado empleado1 = new EmpleadoBuilder()
                 .nombre("Ari")
                 .apellido("Albitres")
@@ -73,6 +80,21 @@ public class Main {
         hotel.agregarEmpleado(empleado1);
         hotel.agregarEmpleado(empleado2);
 
+        //agregacion - huespeddes testeo
+        System.out.println("=== CREACION DE HUESPEDES (Agregacion: existen independientemente) ===");
+        Huesped huesped1 = new Huesped("Juan", "Perez", "12345678", 101);
+        Huesped huesped2 = new Huesped("Maria", "Gonzalez", "87654321", 102);
+        Huesped huesped3 = new Huesped("Carlos", "Lopez", "11223344", 103);
+        Huesped huesped4 = new Huesped("Ana", "Martinez", "55667788", 104);
+        Huesped huesped5 = new Huesped("Pedro", "Rodriguez", "99887766", 105);
+        
+        System.out.println("Huesped 1: " + huesped1.getNombre() + " " + huesped1.getApellido() + " (DNI: " + huesped1.getDNI() + ", Reserva: " + huesped1.getNroReserva() + ")");
+        System.out.println("Huesped 2: " + huesped2.getNombre() + " " + huesped2.getApellido() + " (DNI: " + huesped2.getDNI() + ", Reserva: " + huesped2.getNroReserva() + ")");
+        System.out.println("Huesped 3: " + huesped3.getNombre() + " " + huesped3.getApellido() + " (DNI: " + huesped3.getDNI() + ", Reserva: " + huesped3.getNroReserva() + ")");
+        System.out.println("Huesped 4: " + huesped4.getNombre() + " " + huesped4.getApellido() + " (DNI: " + huesped4.getDNI() + ", Reserva: " + huesped4.getNroReserva() + ")");
+        System.out.println("Huesped 5: " + huesped5.getNombre() + " " + huesped5.getApellido() + " (DNI: " + huesped5.getDNI() + ", Reserva: " + huesped5.getNroReserva() + ")");
+        System.out.println();
+        
         Huesped huesped = new Huesped(101);
         
         // Reserva de habitación
@@ -93,9 +115,17 @@ public class Main {
         // Mostrar estado actualizado del hotel
         System.out.println("\n=== Estado del hotel tras la estadia ===");
         fachada.mostrarInfoHotel();
+        
+        // Finalización de estadía con puntuación
+        System.out.println("\n=== Finalizando estadia ===");
+        fachada.puntuarYFinalizarEstadia(huesped1, 5);
 
-        // Creación y gestión de una reserva formal
-        System.out.println("\n=== Gestion de reserva formal ===");
+        // Mostrar estado actualizado del hotel
+        System.out.println("\n=== Estado del hotel tras la estadia ===");
+        fachada.mostrarInfoHotel();
+        
+        // Creación y gestión de una reserva 
+        System.out.println("\n=== Gestion de reserva ===");
         Date fechaEntrada = new Date();
         Date fechaSalida = new Date(System.currentTimeMillis() + 2 * 24 * 60 * 60 * 1000); // +2 días
 
@@ -104,16 +134,45 @@ public class Main {
                 fechaEntrada,
                 fechaSalida,
                 habitacionAsignada,
-                huesped
+                huesped1
         );
 
         System.out.println(reserva);
         reserva.pagarReserva();
         reserva.calificarHabitacion(5);
         
+     // NUEVO: Demostración de AGREGACIÓN vs COMPOSICIÓN
+        System.out.println("\n\n=== DEMOSTRACION: AGREGACION VS COMPOSICION ===");
+        System.out.println("\nANTES DE DESTRUIR EL HOTEL:");
+        System.out.println("- Huesped 1 existe: " + huesped1.getNombre() + " " + huesped1.getApellido());
+        System.out.println("- Huesped 1 tiene habitacion asignada: " + (huesped1.getHabitacion() != null ? "Si (" + huesped1.getHabitacion().getTipo() + ")" : "No"));
+        System.out.println("- Huesped 2 existe: " + huesped2.getNombre() + " " + huesped2.getApellido());
+        System.out.println("- Huesped 3 existe: " + huesped3.getNombre() + " " + huesped3.getApellido());
+        System.out.println("- Huesped 4 existe: " + huesped4.getNombre() + " " + huesped4.getApellido());
+        System.out.println("- Huesped 5 existe: " + huesped5.getNombre() + " " + huesped5.getApellido());
+        
+        // Destruir el hotel
+        hotel.destruirHotel();
+        
+        System.out.println("\nDESPUES DE DESTRUIR EL HOTEL:");
+        System.out.println("\n*** AGREGACION (Huesped-Hotel): Los huespedes SIGUEN EXISTIENDO ***");
+        System.out.println("- Huesped 1 SIGUE existiendo: " + huesped1.getNombre() + " " + huesped1.getApellido() + " (DNI: " + huesped1.getDNI() + ")");
+        System.out.println("- Huesped 1 habitacion liberada: " + (huesped1.getHabitacion() == null ? "Si (referencia a null)" : "No"));
+        System.out.println("- Huesped 2 SIGUE existiendo: " + huesped2.getNombre() + " " + huesped2.getApellido());
+        System.out.println("- Huesped 3 SIGUE existiendo: " + huesped3.getNombre() + " " + huesped3.getApellido());
+        System.out.println("- Huesped 4 SIGUE existiendo: " + huesped4.getNombre() + " " + huesped4.getApellido());
+        System.out.println("- Huesped 5 SIGUE existiendo: " + huesped5.getNombre() + " " + huesped5.getApellido());
+        
+        System.out.println("\n*** COMPOSICION (Habitacion-Hotel): Las habitaciones fueron DESTRUIDAS ***");
+        System.out.println("- Las habitaciones NO pueden existir sin el hotel");
+        System.out.println("- Al destruir el hotel, las habitaciones tambien se destruyeron");
+        
+        System.out.println("\n=== CONCLUSION ===");
+        System.out.println("✓ AGREGACION: Los huespedes son entidades independientes");
+        System.out.println("✓ COMPOSICION: Las habitaciones dependen del ciclo de vida del hotel");
+        
         imprimirPieDePagina();
     }
-    
     
     // =========================================================================
     // FUNCIONALIDAD 2: ANÁLISIS DE RESERVAS POR MES
@@ -124,7 +183,7 @@ public class Main {
      */
     private static void ejecutarAnalisisPorMes() {
         imprimirEncabezado("ANALISIS DE RESERVAS POR MES");
-        AnalisisReservasPorMes.main(new String[]{});
+        Reporte.main(new String[]{});
         imprimirPieDePagina();
     }
     

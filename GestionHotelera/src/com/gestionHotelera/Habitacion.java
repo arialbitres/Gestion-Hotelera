@@ -1,18 +1,18 @@
 package com.gestionHotelera;
 
 public class Habitacion {
-    private String nombre;
+    private TipoHabitacion tipo;
     private int calificacion;
     private boolean ocupada;
     private Huesped huesped;
 
-    Habitacion(String nombre) {
-        this.nombre = nombre;
+    Habitacion(TipoHabitacion tipo) {
+        this.tipo = tipo;
         this.ocupada = false;
     }
 
-    public String getNombre() {
-        return nombre;
+    public TipoHabitacion getTipo() {
+        return tipo;
     }
 
     public int getCalificacion() {

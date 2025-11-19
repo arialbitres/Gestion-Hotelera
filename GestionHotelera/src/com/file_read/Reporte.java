@@ -6,7 +6,7 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
-public class AnalisisReservasPorMes {
+public class Reporte {
 
     public static void main(String[] args) {
         String rutaArchivo = "reservas.txt";
